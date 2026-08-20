@@ -27,17 +27,31 @@ cp ../vokali-erp/frontend/public/widget.js "Landing page/public/widget.js"
    crea el sitio solo.
 3. Queda publicado en `https://vokali-landing.onrender.com`.
 
-## Dominio propio
+## Dominio propio: vokali.es
 
-En el sitio, **Settings → Custom Domains → Add**. Render da los registros DNS que
-hay que crear en el registrador del dominio:
+En el sitio de Render, **Settings → Custom Domains → Add**, y añadir los dos:
+`vokali.es` y `www.vokali.es`. Render devuelve los registros que hay que crear en
+el panel del registrador donde se compró el dominio:
 
-| Registro | Nombre | Valor                        |
-|----------|--------|------------------------------|
-| `CNAME`  | `www`  | `vokali-landing.onrender.com` |
-| `A`      | `@`    | la IP que indique Render      |
+| Tipo    | Nombre | Valor                          |
+|---------|--------|--------------------------------|
+| `A`     | `@`    | la IP que indique Render       |
+| `CNAME` | `www`  | `vokali-landing.onrender.com`  |
 
-El certificado HTTPS lo emite Render solo en cuanto el DNS propaga (minutos).
+El certificado HTTPS lo emite Render solo en cuanto propaga el DNS (suele tardar
+minutos, el registrador puede decir hasta 24 h).
+
+Conviene dejar `www` redirigiendo al dominio raíz —o al revés, pero uno solo— para
+no partir el SEO entre dos direcciones con el mismo contenido.
+
+### Cuando el ERP también se mude
+
+La idea natural es `vokali.es` para la web comercial y `app.vokali.es` para el ERP.
+El día que se haga, hay que tocar tres sitios:
+
+1. El `CNAME` de `app` apuntando al servicio del ERP en Render.
+2. `data-vokali-api` en `index.html` de este repositorio.
+3. `CORS_ORIGINS` en el backend, para que acepte el nuevo origen.
 
 ## En local
 
