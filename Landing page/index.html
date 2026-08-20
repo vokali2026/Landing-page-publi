@@ -35,6 +35,7 @@
         </a>
         <nav class="nav-links">
           <a href="#ai-demo">Inteligencia IA</a>
+          <a href="#probar">Probar la IA</a>
           <a href="#ecosistema">Módulos</a>
           <a href="#waitlist">Precios</a>
         </nav>
@@ -73,8 +74,8 @@
               <a href="#waitlist" class="btn btn-primary btn-lg shadow-glow">
                 Acceso Anticipado <i class="ph ph-rocket-launch"></i>
               </a>
-              <a href="#ecosistema" class="btn btn-secondary btn-lg">
-                Explorar Ecosistema
+              <a href="#probar" class="btn btn-secondary btn-lg">
+                Probar la IA gratis
               </a>
             </div>
           </div>
@@ -312,7 +313,7 @@
                 <i class="ph-bold ph-translate"></i>
                 <div class="text">
                   <span>Traducción Simultánea</span>
-                  <small>Inglés <-> Español</small>
+                  <small>Inglés ↔ Español</small>
                 </div>
               </div>
             </div>
@@ -392,6 +393,56 @@
               <a href="#waitlist" class="btn btn-primary btn-lg"
                 >Empezar ahora <i class="ph ph-arrow-right"></i
               ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ── Demo en vivo ──────────────────────────────────────────────────
+           No es un vídeo ni una maqueta: habla con el mismo motor que atiende
+           a los clientes. Va después de contar lo que hace la IA, que es el
+           punto donde el visitante quiere comprobarlo. -->
+      <section class="try-section" id="probar">
+        <div class="container">
+          <div class="try-header reveal">
+            <span class="section-tag">Demo en vivo</span>
+            <h2 class="section-title">
+              No te lo contamos.
+              <span class="text-gradient">Pruébalo.</span>
+            </h2>
+            <p class="section-desc">
+              Elige tu sector y escríbele como lo haría un cliente tuyo. Pide una
+              cita, pregunta un precio, cámbiala de idea a mitad. Responde la IA
+              real, no un guion grabado.
+            </p>
+          </div>
+
+          <div class="try-frame reveal" style="transition-delay: .15s">
+            <div id="vokali-demo"></div>
+          </div>
+
+          <div class="try-notes reveal" style="transition-delay: .25s">
+            <div class="try-note">
+              <i class="ph-duotone ph-whatsapp-logo"></i>
+              <div>
+                <strong>Chat</strong>
+                <span>El mismo asistente que contesta tu WhatsApp Business.</span>
+              </div>
+            </div>
+            <div class="try-note">
+              <i class="ph-duotone ph-microphone"></i>
+              <div>
+                <strong>Voz</strong>
+                <span>Háblale y te responde. En producción usa voz de estudio.</span>
+              </div>
+            </div>
+            <div class="try-note">
+              <i class="ph-duotone ph-lock-simple-open"></i>
+              <div>
+                <strong>Sin registro</strong>
+                <span>No pedimos datos y la conversación no se guarda.</span>
+              </div>
             </div>
           </div>
         </div>
@@ -778,5 +829,15 @@
     </footer>
 
     <script type="module" src="main.js"></script>
+
+    <!-- Widget de demostración. `data-vokali-api` apunta al backend de Vokali:
+         solo /api/public/demo aceptan origen cruzado, el resto de la API no. -->
+    <script
+      src="/widget.js"
+      data-vokali-api="https://leadmedix.onrender.com"
+      data-vokali-sector="dental"
+      data-vokali-modo="inline"
+      defer
+    ></script>
   </body>
 </html>
