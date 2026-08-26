@@ -7,13 +7,35 @@ tal cual. No hay servidor propio ni base de datos.
 
 - La landing en sí (`index.html`, `style.css`, `main.js`).
 - `public/widget.js` — la demo de IA que se prueba en la sección **Probar la IA**.
-  Habla con el backend de Vokali; el atributo `data-vokali-api` del `<script>` al
-  final de `index.html` dice contra qué entorno. Hoy apunta a
-  `https://leadmedix.onrender.com`. **Si el ERP cambia de dominio, hay que
-  cambiarlo ahí.**
 
-El widget es una copia de `frontend/public/widget.js` del repositorio del ERP.
-Cuando se toque allí, hay que traerlo aquí:
+## Las dos conexiones con el backend
+
+La web es estática, pero dos cosas hablan con el backend de Vokali. Ambas usan la
+**dirección absoluta** del backend, no rutas relativas: la web vive en su dominio y
+el backend en otro, así que una ruta relativa pediría la API al servidor de la web y
+daría 404. El backend acepta origen cruzado en esos dos endpoints justo para esto.
+
+| Qué | Dónde se configura |
+|---|---|
+| Demo de IA | `data-vokali-api` en el `<script>` del final de `index.html` |
+| Formulario del Founders Club | `const API` en `main.js`, apartado 5 |
+
+Hoy las dos apuntan a `https://leadmedix.onrender.com`. **Si el backend cambia de
+dirección, hay que cambiarlo en los dos sitios.**
+
+Para probar contra un backend local sin tocar el código, se puede definir
+`window.VOKALI_API` antes de que cargue `main.js`.
+
+### Dónde acaban las altas del formulario
+
+Se guardan en la base de datos del backend **antes** de intentar mandar el correo, y
+se pueden consultar desde el panel de plataforma. Si el aviso por correo falla, el
+contacto no se pierde: queda marcado con `notified: false`.
+
+## Actualizar el widget
+
+Es una copia de `frontend/public/widget.js` del repositorio del ERP. Cuando se toque
+allí, hay que traerlo aquí:
 
 ```bash
 cp ../vokali-erp/frontend/public/widget.js "Landing page/public/widget.js"

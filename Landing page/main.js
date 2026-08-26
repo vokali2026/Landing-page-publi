@@ -80,11 +80,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 5. FORMULARIO DEL FOUNDERS CLUB
     //
-    // La API vive en el backend de Vokali. Mientras la web se sirve desde el mismo
-    // dominio basta con la ruta relativa; cuando se mude a su dominio propio hay que
-    // poner aquí la dirección completa del backend (y el endpoint ya acepta origen
-    // cruzado, así que no hará falta tocar nada más).
-    const API = window.VOKALI_API || '';
+    // Dirección ABSOLUTA del backend, no relativa. Esta web va a vivir en su propio
+    // dominio y el backend en otro: con una ruta relativa el formulario pediría
+    // /api/public/waitlist al servidor de la web, que no tiene API, y cada alta se
+    // perdería con un 404. El endpoint acepta origen cruzado justo para esto.
+    //
+    // Si el backend cambia de dirección, se cambia aquí y en el data-vokali-api del
+    // <script> del widget, al final de index.html.
+    const API = window.VOKALI_API || 'https://leadmedix.onrender.com';
 
     const form = document.getElementById('waitlist-form');
     const estado = document.getElementById('wl-estado');
