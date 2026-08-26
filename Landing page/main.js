@@ -130,12 +130,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 if (!r.ok) throw new Error('HTTP ' + r.status);
 
-                const datos = await r.json();
+                await r.json();
                 form.reset();
-                decir(
-                    'Listo. Eres el registro nº ' + datos.position + '. Te escribimos muy pronto.',
-                    'ok'
-                );
+                decir('Tu solicitud ha sido registrada. Te escribimos muy pronto.', 'ok');
                 boton.innerHTML = '¡Plaza reservada!';
                 return;   // el botón se queda así: ya no hay nada más que enviar
             } catch (err) {
