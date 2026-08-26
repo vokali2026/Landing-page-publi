@@ -722,30 +722,76 @@
                   </div>
                 </div>
 
-                <form
-                  class="waitlist-form"
-                  onsubmit="
-                    event.preventDefault();
-                    alert('¡Bienvenido al Founders Club!');
-                  "
-                >
+                <form class="waitlist-form" id="waitlist-form" novalidate>
                   <div class="form-group">
-                    <label>Email Corporativo</label>
+                    <label for="wl-nombre">Nombre</label>
+                    <div class="input-wrapper">
+                      <i class="ph ph-user"></i>
+                      <input
+                        type="text"
+                        id="wl-nombre"
+                        name="name"
+                        placeholder="Tu nombre"
+                        autocomplete="name"
+                      />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="wl-email">Email corporativo</label>
                     <div class="input-wrapper">
                       <i class="ph ph-envelope"></i>
                       <input
                         type="email"
+                        id="wl-email"
+                        name="email"
                         placeholder="nombre@empresa.com"
+                        autocomplete="email"
                         required
                       />
                     </div>
                   </div>
-                  <button type="submit" class="btn btn-primary btn-lg w-100">
+                  <div class="form-group">
+                    <label for="wl-empresa">Empresa</label>
+                    <div class="input-wrapper">
+                      <i class="ph ph-buildings"></i>
+                      <input
+                        type="text"
+                        id="wl-empresa"
+                        name="company"
+                        placeholder="Nombre de tu negocio"
+                        autocomplete="organization"
+                      />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="wl-sector">Sector</label>
+                    <div class="input-wrapper">
+                      <i class="ph ph-briefcase"></i>
+                      <select id="wl-sector" name="sector">
+                        <option value="">Elige tu sector</option>
+                        <option>Clínica dental</option>
+                        <option>Consulta médica</option>
+                        <option>Centro de estética</option>
+                        <option>Fisioterapia</option>
+                        <option>Veterinaria</option>
+                        <option>Peluquería</option>
+                        <option>Restaurante</option>
+                        <option>Taller</option>
+                        <option>Otro</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary btn-lg w-100" id="wl-boton">
                     Reservar mi plaza <i class="ph ph-arrow-right"></i>
                   </button>
+
+                  <p class="form-status" id="wl-estado" role="status" aria-live="polite"></p>
+
                   <p class="form-fine-print">
-                    No se requiere tarjeta. Acceso garantizado por orden de
-                    llegada.
+                    No se requiere tarjeta. Acceso garantizado por orden de llegada.
+                    Al enviarlo aceptas que te contactemos sobre Vokali; puedes pedir
+                    la baja cuando quieras.
                   </p>
                 </form>
               </div>
@@ -833,7 +879,7 @@
     <!-- Widget de demostración. `data-vokali-api` apunta al backend de Vokali:
          solo /api/public/demo aceptan origen cruzado, el resto de la API no. -->
     <script
-      src="/widget.js"
+      src="./widget.js"
       data-vokali-api="https://leadmedix.onrender.com"
       data-vokali-sector="dental"
       data-vokali-modo="inline"

@@ -1699,3 +1699,39 @@ h1, h2, h3, h4 {
   .try-frame { padding: 6px; border-radius: var(--radius-md); }
   .try-frame > #vokali-demo { border-radius: calc(var(--radius-md) - 6px); }
 }
+
+/* Estado del formulario del Founders Club */
+.form-status {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  min-height: 1.2em;
+  text-align: center;
+}
+
+.form-status.is-ok {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.form-status.is-error {
+  color: #dc2626;
+}
+
+/* El desplegable de sector, igual que los input del formulario */
+.waitlist-form .input-wrapper select {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.waitlist-form .input-wrapper select:invalid,
+.waitlist-form .input-wrapper select option[value=''] {
+  color: var(--text-muted);
+}

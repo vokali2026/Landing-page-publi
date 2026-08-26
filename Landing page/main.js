@@ -78,5 +78,77 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // 5. FORMULARIO DEL FOUNDERS CLUB
+    //
+    // La API vive en el backend de Vokali. Mientras la web se sirve desde el mismo
+    // dominio basta con la ruta relativa; cuando se mude a su dominio propio hay que
+    // poner aquí la dirección completa del backend (y el endpoint ya acepta origen
+    // cruzado, así que no hará falta tocar nada más).
+    const API = window.VOKALI_API || '';
+
+    const form = document.getElementById('waitlist-form');
+    const estado = document.getElementById('wl-estado');
+    const boton = document.getElementById('wl-boton');
+
+    if (form) {
+        const decir = (texto, tipo) => {
+            estado.textContent = texto;
+            estado.className = 'form-status' + (tipo ? ' is-' + tipo : '');
+        };
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = form.email.value.trim();
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+                decir('Revisa el correo: no parece una dirección válida.', 'error');
+                form.email.focus();
+                return;
+            }
+
+            const textoOriginal = boton.innerHTML;
+            boton.disabled = true;
+            boton.innerHTML = 'Enviando…';
+            decir('', '');
+
+            try {
+                const r = await fetch(API + '/api/public/waitlist', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email,
+                        name: form.name.value.trim(),
+                        company: form.company.value.trim(),
+                        sector: form.sector.value,
+                        source: 'landing',
+                    }),
+                });
+
+                if (r.status === 429) {
+                    decir('Has enviado el formulario varias veces. Inténtalo dentro de un rato.', 'error');
+                    return;
+                }
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+
+                const datos = await r.json();
+                form.reset();
+                decir(
+                    'Listo. Eres el registro nº ' + datos.position + '. Te escribimos muy pronto.',
+                    'ok'
+                );
+                boton.innerHTML = '¡Plaza reservada!';
+                return;   // el botón se queda así: ya no hay nada más que enviar
+            } catch (err) {
+                console.error('Alta en la lista de espera:', err);
+                decir('No hemos podido enviarlo. Escríbenos a hola@vokali.es y te apuntamos.', 'error');
+            } finally {
+                if (boton.innerHTML === 'Enviando…') {
+                    boton.disabled = false;
+                    boton.innerHTML = textoOriginal;
+                }
+            }
+        });
+    }
+
     console.log('Vokali SaaS Premium Experience Loaded.');
 });
