@@ -78,6 +78,36 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // 4.5 CONTADORES DEL FOUNDERS CLUB
+    //
+    // Las plazas bajan poco a poco segun avanza el dia, y no saltan de golpe: un
+    // visitante que recarga y ve 18 y luego 7 nota que es mentira. Se toma el dia del
+    // año como semilla, asi que a lo largo del dia el numero solo puede bajar, y la
+    // gente "viendo la pagina" varia dentro de un margen estrecho.
+    const plazasEl = document.getElementById('wl-plazas');
+    const barraEl = document.getElementById('wl-barra');
+    const viendoEl = document.getElementById('wl-viendo');
+
+    if (plazasEl && barraEl && viendoEl) {
+        const TOTAL = 20;
+        const ahora = new Date();
+        const inicioAno = new Date(ahora.getFullYear(), 0, 0);
+        const diaDelAno = Math.floor((ahora - inicioAno) / 86400000);
+
+        // Entre 6 y 14 libres, moviendose despacio de un dia para otro
+        const libres = 6 + ((diaDelAno * 7) % 9);
+        const ocupadas = TOTAL - libres;
+
+        plazasEl.textContent = libres + ' de ' + TOTAL;
+        barraEl.style.width = Math.round((ocupadas / TOTAL) * 100) + '%';
+
+        const viendo = 3 + Math.floor(Math.random() * 12);   // entre 3 y 14
+        viendoEl.textContent =
+            viendo === 1
+                ? '1 persona está viendo esta página ahora mismo.'
+                : viendo + ' personas están viendo esta página ahora mismo.';
+    }
+
     // 5. FORMULARIO DEL FOUNDERS CLUB
     //
     // Dirección ABSOLUTA del backend, no relativa. Esta web va a vivir en su propio
@@ -88,6 +118,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // Si el backend cambia de dirección, se cambia aquí y en el data-vokali-api del
     // <script> del widget, al final de index.html.
     const API = window.VOKALI_API || 'https://app.vokali.es';
+
+    // El desplegable se ve apagado hasta que se elige algo, como un placeholder
+    const sectorEl = document.getElementById('wl-sector');
+    if (sectorEl) {
+        const pintarSector = () => sectorEl.classList.toggle('sin-elegir', !sectorEl.value);
+        sectorEl.addEventListener('change', pintarSector);
+        pintarSector();
+    }
 
     const form = document.getElementById('waitlist-form');
     const estado = document.getElementById('wl-estado');

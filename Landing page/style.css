@@ -1718,20 +1718,64 @@ h1, h2, h3, h4 {
   color: #dc2626;
 }
 
-/* El desplegable de sector, igual que los input del formulario */
+/* El desplegable de sector.
+   Tiene que clonar los estilos del input, no heredarlos: sin el relleno izquierdo el
+   texto se metía debajo del icono, y sin color explícito salía en el gris por defecto
+   del sistema, ilegible sobre el fondo oscuro de la tarjeta. */
 .waitlist-form .input-wrapper select {
   width: 100%;
-  border: none;
-  background: transparent;
+  padding: 1.25rem 3rem 1.25rem 3.5rem;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #fff;
   font-family: inherit;
-  font-size: inherit;
-  color: inherit;
+  font-size: 1rem;
+  line-height: 1.2;
   outline: none;
-  appearance: none;
   cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: var(--transition);
 }
 
-.waitlist-form .input-wrapper select:invalid,
+.waitlist-form .input-wrapper select:focus {
+  border-color: var(--primary);
+  background: rgba(15, 23, 42, 0.8);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+}
+
+/* La flecha, dibujada a mano: la nativa desaparece con appearance:none */
+.waitlist-form .input-wrapper:has(select)::after {
+  content: '';
+  position: absolute;
+  right: 1.4rem;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #94A3B8;
+  border-bottom: 2px solid #94A3B8;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* Mientras no se elige nada, el texto va apagado como un placeholder.
+   Con una clase y no con :has(option:checked): ese selector no se reevalúa de forma
+   fiable en todos los navegadores cuando cambia la selección. */
+.waitlist-form .input-wrapper select.sin-elegir {
+  color: #64748B;
+}
+
+/* El desplegable abierto lo pinta el sistema operativo: sin fondo propio saldría
+   texto blanco sobre blanco en Windows. */
+.waitlist-form .input-wrapper select option {
+  background: #0F172A;
+  color: #fff;
+}
+
+/* Y con el desplegable cerrado, Chrome usa el color de la opción seleccionada, no el
+   del select. Por eso el placeholder se apaga aquí y no solo en la clase de arriba:
+   sin esto, la regla del option lo devolvía a blanco. */
 .waitlist-form .input-wrapper select option[value=''] {
-  color: var(--text-muted);
+  color: #64748B;
 }
