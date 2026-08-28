@@ -20,8 +20,25 @@ daría 404. El backend acepta origen cruzado en esos dos endpoints justo para es
 | Demo de IA | `data-vokali-api` en el `<script>` del final de `index.html` |
 | Formulario del Founders Club | `const API` en `main.js`, apartado 5 |
 
-Hoy las dos apuntan a `https://leadmedix.onrender.com`. **Si el backend cambia de
-dirección, hay que cambiarlo en los dos sitios.**
+Hoy las dos apuntan a `https://app.vokali.es`. **Si el backend cambia de dirección,
+hay que cambiarlo en los dos sitios.**
+
+## Quién firma los commits
+
+La web se despliega sola en Vercel al subir a `main`, pero **el plan Hobby solo
+construye los commits cuyo autor tenga acceso al proyecto en Vercel**. Un commit
+firmado con otro correo se salta sin avisar: no falla, sencillamente no despliega y
+la web se queda con la versión anterior.
+
+Por eso este repositorio tiene el autor fijado:
+
+```bash
+git config user.name  "Vokali"
+git config user.email "vokali2026@gmail.com"
+```
+
+Si alguna vez subes algo y no aparece en la web, mira primero quién firma el último
+commit con `git log -1 --format='%an <%ae>'`.
 
 Para probar contra un backend local sin tocar el código, se puede definir
 `window.VOKALI_API` antes de que cargue `main.js`.
