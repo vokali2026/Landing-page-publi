@@ -107,7 +107,7 @@
   .sector { padding: 10px 14px; background: #F8FAFC; border-bottom: 1px solid #EEF2F7;
     display: flex; align-items: center; gap: 8px; }
   .sector label { font-size: 11px; color: #64748B; font-weight: 500; white-space: nowrap; }
-  .sector select { flex: 1; padding: 6px 8px; font-size: 12px; border: 1px solid #E2E8F0;
+  .sector select { flex: 1; padding: 9px 10px; font-size: 12.5px; min-height: 38px; border: 1px solid #E2E8F0;
     border-radius: 8px; background: #fff; color: #0F172A; cursor: pointer; outline: none; }
   .sector select:focus { border-color: #6366F1; }
 
@@ -130,8 +130,8 @@
   @keyframes bota { 0%,60%,100% { transform: none; opacity:.4 } 30% { transform: translateY(-5px); opacity:1 } }
 
   .sug { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; background: #F1F5F9; }
-  .sug button { padding: 6px 11px; font-size: 12px; border: 1px solid #C7D2FE; background: #fff;
-    color: #4F46E5; border-radius: 999px; cursor: pointer; transition: all .15s; }
+  .sug button { padding: 9px 13px; min-height: 34px; font-size: 12px; border: 1px solid #C7D2FE;
+    background: #fff; color: #4F46E5; border-radius: 999px; cursor: pointer; transition: all .15s; }
   .sug button:hover { background: #EEF2FF; border-color: #6366F1; }
 
   .barra { padding: 10px 12px; background: #fff; border-top: 1px solid #EEF2F7; display: flex; gap: 8px; }
@@ -142,6 +142,16 @@
     background: #6366F1; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .barra button:hover { background: #4F46E5; }
   .barra button:disabled { opacity: .45; cursor: not-allowed; }
+
+  @media (max-width: 380px) {
+    .sector { padding: 8px 10px; }
+    .sector label { font-size: 10.5px; }
+    .barra { padding: 8px 10px; gap: 6px; }
+    .barra input { font-size: 16px; padding: 10px; }
+    .barra button { width: 42px; height: 42px; }
+    .tab { padding: 9px 6px; font-size: 12px; }
+    .orbe { width: 96px; height: 96px; }
+  }
 
   .voz { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 18px; padding: 26px 22px; background: linear-gradient(165deg, #F8FAFC, #EEF2FF); text-align: center; }

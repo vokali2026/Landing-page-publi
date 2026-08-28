@@ -274,7 +274,7 @@ h1, h2, h3, h4 {
 }
 
 .hero-title {
-  font-size: clamp(3.5rem, 6vw, 6rem);
+  font-size: clamp(2.1rem, 6vw, 6rem);
   margin-bottom: 2rem;
 }
 
@@ -999,7 +999,7 @@ h1, h2, h3, h4 {
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   color: white;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   display: flex;
@@ -1587,7 +1587,7 @@ h1, h2, h3, h4 {
   .ai-section { margin: 2rem 1rem; padding: 4rem 0; border-radius: 40px; }
   .ai-visual-suite { height: 400px; }
   .visual-bg-code { display: none; }
-  .tech-chip { scale: 0.7; }
+  .tech-chip { scale: 0.85; }
   .chip-1 { left: -5%; top: 0; }
   .chip-2 { left: -5%; bottom: 10%; }
   .neural-core-container { width: 200px; height: 200px; }
@@ -1778,4 +1778,169 @@ h1, h2, h3, h4 {
    sin esto, la regla del option lo devolvía a blanco. */
 .waitlist-form .input-wrapper select option[value=''] {
   color: #64748B;
+}
+
+/* ==========================================================================
+   MÓVIL ESTRECHO — de 640px para abajo
+   El diseño se pensó de 768px en adelante. Por debajo, el contenido se salía de
+   la pantalla y quedaba cortado sin que se notara, porque el `overflow-x: clip`
+   del body impide el scroll lateral: no se ve una barra, se ve texto recortado.
+   ========================================================================== */
+
+/* Los hijos de un grid o un flex no bajan de su ancho de contenido salvo que se
+   les diga. Es la causa de la mitad de los desbordes: un titular largo ensancha
+   su columna y arrastra a toda la fila. */
+.hero-content > *,
+.ai-grid > *,
+.footer-grid > *,
+.portal-grid > *,
+.identity-grid > *,
+.bento-card > * {
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  /* 2rem a cada lado se come el 20% de una pantalla de 320 */
+  .container {
+    padding: 0 1.25rem;
+  }
+
+  .hero-subtitle,
+  .section-desc,
+  .portal-desc {
+    font-size: 1rem;
+  }
+
+  /* Botones a lo ancho: dos botones en fila no caben y quedan apretados */
+  .hero-cta,
+  .btn-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .hero-cta .btn,
+  .btn-group .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Los adornos flotantes del hero miden 280px fijos y se salían. En una pantalla
+     de este tamaño tampoco aportan nada: el mockup ya se ve pequeño. */
+  .system-widget,
+  .tech-chip,
+  .tech-marker {
+    display: none;
+  }
+
+  /* El eyebrow de la derecha se salía 143px: en móvil no hay derecha */
+  .identity-eyebrow-right {
+    display: none;
+  }
+
+  .c-stat {
+    text-align: center;
+  }
+
+  /* Zonas táctiles: los enlaces del pie medían 20px de alto. La recomendación es
+     no bajar de 44px para un dedo. */
+  .footer-links a,
+  .nav-links a {
+    display: inline-block;
+    padding: 0.6rem 0;
+    min-height: 44px;
+    line-height: 1.9;
+  }
+}
+
+@media (max-width: 380px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  /* El marco del formulario ya casi no tiene margen: se le quita el suyo propio */
+  .try-frame {
+    padding: 4px;
+  }
+
+  .waitlist-form .input-wrapper input,
+  .waitlist-form .input-wrapper select {
+    padding: 1rem 2.75rem 1rem 3rem;
+    font-size: 0.95rem;
+  }
+
+  .input-wrapper i {
+    left: 1rem;
+  }
+}
+
+/* Enlaces legales del pie. Estaban puestos como texto suelto apuntando a "#";
+   ahora llevan a las páginas de verdad, que además son obligatorias por la LSSI. */
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+}
+
+.footer-legal a {
+  color: inherit;
+  text-decoration: none;
+  padding: 0.35rem 0;
+  transition: color 0.2s;
+}
+
+.footer-legal a:hover {
+  color: var(--primary);
+}
+
+/* Las insignias de las tarjetas se quedaban en 10,4px, por debajo de lo legible */
+.card-badge {
+  font-size: 0.7rem !important;
+  letter-spacing: 0.04em;
+}
+
+/* Foco visible: sin esto, quien navega con teclado no sabe dónde está */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+  /* Zonas táctiles del pie: 44px es lo mínimo cómodo para un dedo */
+  .footer-legal a,
+  .footer-links a,
+  .social-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .social-links a {
+    min-width: 44px;
+    justify-content: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    text-align: left;
+  }
+}
+
+/* Quien prefiere menos movimiento no debería marearse con el marquee ni con los
+   orbes que laten sin parar. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
