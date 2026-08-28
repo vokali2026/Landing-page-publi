@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
     //
     // Si el backend cambia de dirección, se cambia aquí y en el data-vokali-api del
     // <script> del widget, al final de index.html.
-    const API = window.VOKALI_API || 'https://leadmedix.onrender.com';
+    const API = window.VOKALI_API || 'https://app.vokali.es';
 
     const form = document.getElementById('waitlist-form');
     const estado = document.getElementById('wl-estado');
