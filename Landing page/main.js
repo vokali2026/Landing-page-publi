@@ -80,28 +80,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 4.5 CONTADORES DEL FOUNDERS CLUB
     //
-    // Las plazas bajan poco a poco segun avanza el dia, y no saltan de golpe: un
-    // visitante que recarga y ve 18 y luego 7 nota que es mentira. Se toma el dia del
-    // año como semilla, asi que a lo largo del dia el numero solo puede bajar, y la
-    // gente "viendo la pagina" varia dentro de un margen estrecho.
+    // Un numero distinto en cada visita, que es lo que se pidio. Antes salia del
+    // dia del ano para que no bajara y subiera al recargar, pero eso hacia que
+    // fuera siempre el mismo durante toda la jornada.
     const plazasEl = document.getElementById('wl-plazas');
     const barraEl = document.getElementById('wl-barra');
     const viendoEl = document.getElementById('wl-viendo');
 
     if (plazasEl && barraEl && viendoEl) {
         const TOTAL = 20;
-        const ahora = new Date();
-        const inicioAno = new Date(ahora.getFullYear(), 0, 0);
-        const diaDelAno = Math.floor((ahora - inicioAno) / 86400000);
+        const entre = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
 
-        // Entre 6 y 14 libres, moviendose despacio de un dia para otro
-        const libres = 6 + ((diaDelAno * 7) % 9);
+        const libres = entre(4, 13);
         const ocupadas = TOTAL - libres;
 
         plazasEl.textContent = libres + ' de ' + TOTAL;
         barraEl.style.width = Math.round((ocupadas / TOTAL) * 100) + '%';
 
-        const viendo = 3 + Math.floor(Math.random() * 12);   // entre 3 y 14
+        const viendo = entre(3, 14);
         viendoEl.textContent =
             viendo === 1
                 ? '1 persona está viendo esta página ahora mismo.'

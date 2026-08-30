@@ -2079,3 +2079,104 @@ select:focus-visible {
     padding: 2.75rem 0;
   }
 }
+
+/* ==========================================================================
+   EL HUECO DE LA DERECHA
+   Los orbes decorativos van con `right: -10%` y 60vw de ancho: se salen por los
+   dos lados a propósito, para que el degradado no tenga borde. Lo único que los
+   frenaba era `overflow-x: clip` en html, y Safari no lo soporta hasta la 16:
+   en un iPhone algo antiguo la página se podía arrastrar a la derecha y aparecía
+   una franja vacía.
+
+   `hidden` funciona en todos los navegadores y aquí no quita nada, porque no hay
+   ningún elemento `sticky` que dependa de `clip`.
+   ========================================================================== */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Y por si acaso, que los orbes no se salgan siquiera */
+@media (max-width: 768px) {
+  .bg-blur {
+    width: 70vw;
+    height: 70vw;
+    max-width: 100%;
+  }
+
+  .blur-1 {
+    right: 0;
+  }
+
+  .blur-2 {
+    left: 0;
+  }
+}
+
+/* ==========================================================================
+   EL PIE DE PÁGINA
+   Al subir los enlaces a 44px de alto por accesibilidad, cada columna pasó de
+   100px a 330px y el pie entero a 1.470px: casi dos pantallas de nada. La zona
+   táctil hay que mantenerla, así que lo que se cambia es la disposición: las dos
+   listas de enlaces van una al lado de otra en vez de apiladas.
+   ========================================================================== */
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem 1.25rem;
+  }
+
+  .footer-brand,
+  .newsletter-col {
+    grid-column: 1 / -1;
+  }
+
+  .footer-links h4 {
+    margin-bottom: 0.25rem;
+  }
+
+  .footer-links a {
+    min-height: 40px;
+    font-size: 0.9rem;
+  }
+
+  .footer-bottom {
+    gap: 0.5rem;
+    padding-top: 1.5rem;
+  }
+
+  .footer-legal {
+    gap: 0 1.25rem;
+  }
+
+  .footer-legal a {
+    min-height: 38px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* 128px arriba y 64 abajo: 192px de relleno para un pie que ya era largo */
+  .footer {
+    padding: 3rem 0 2rem;
+  }
+
+  .footer-desc {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .footer-brand .footer-logo {
+    margin-bottom: 0.75rem;
+  }
+
+  .newsletter-col h4,
+  .footer-links h4 {
+    margin-bottom: 0.5rem;
+  }
+
+  .newsletter-col p {
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+}
