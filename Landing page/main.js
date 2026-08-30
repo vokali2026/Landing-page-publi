@@ -208,5 +208,56 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // 6. NOVEDADES DEL PIE
+    //
+    // Antes era un formulario decorativo: se pulsaba y no pasaba nada. Un campo que
+    // acepta un correo y lo tira es peor que no tenerlo, porque el visitante cree
+    // que se ha apuntado. Va al mismo sitio que el Founders Club, distinguido por
+    // `source` para saber de donde llega cada contacto.
+    const pieForm = document.getElementById('footer-form');
+    const pieEstado = document.getElementById('footer-estado');
+
+    if (pieForm) {
+        pieForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = pieForm.email.value.trim();
+            const boton = pieForm.querySelector('button');
+
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+                pieEstado.textContent = 'Revisa el correo, no parece válido.';
+                pieEstado.className = 'footer-form-estado is-error';
+                pieForm.email.focus();
+                return;
+            }
+
+            boton.disabled = true;
+            pieEstado.textContent = 'Enviando…';
+            pieEstado.className = 'footer-form-estado';
+
+            try {
+                const r = await fetch(API + '/api/public/waitlist', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, source: 'newsletter' }),
+                });
+                if (r.status === 429) {
+                    pieEstado.textContent = 'Ya lo has enviado. Inténtalo dentro de un rato.';
+                    pieEstado.className = 'footer-form-estado is-error';
+                    return;
+                }
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                pieForm.reset();
+                pieEstado.textContent = 'Apuntado. Te escribimos cuando haya algo que contar.';
+                pieEstado.className = 'footer-form-estado is-ok';
+            } catch (err) {
+                console.error('Alta en novedades:', err);
+                pieEstado.textContent = 'No se ha podido enviar. Escríbenos a hola@vokali.es.';
+                pieEstado.className = 'footer-form-estado is-error';
+            } finally {
+                boton.disabled = false;
+            }
+        });
+    }
+
     console.log('Vokali SaaS Premium Experience Loaded.');
 });

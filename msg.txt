@@ -1,0 +1,26 @@
+redesign(pie): fuera el pegote redondo, y el formulario ahora funciona
+
+Lo que se veia cutre eran las esquinas: `border-top-radius: 80px` en un pie a todo
+lo ancho. En una pantalla de 375px ese radio se come el 21% del ancho y parece un
+pegote pegado abajo. Se sustituye por un filo de luz de un pixel que se desvanece
+hacia los lados: cierra la pagina sin gritar.
+
+Pero lo peor no era el diseno. El formulario de newsletter era DECORATIVO: se
+pulsaba "Suscribirse" y no pasaba absolutamente nada. Un campo que acepta un correo
+y lo tira es peor que no tenerlo, porque el visitante cree que se ha apuntado y
+espera noticias que no van a llegar. Ahora va al mismo sitio que el Founders Club,
+marcado con `source: newsletter` para saber de donde viene cada contacto.
+
+Los iconos sociales apuntaban a "#" y no habia cuentas detras. Fuera, y en su sitio
+el correo de contacto, que si existe y sirve para algo.
+
+Ademas:
+
+- Los enlaces llevaban a Seguridad, Blog y Carreras, que no existen. Ahora apuntan
+  a secciones reales de la pagina o al login.
+- El hover movia el texto 8px a la derecha y bailaba toda la columna. Solo cambia
+  el color.
+- "All rights reserved" en una pagina en espanol.
+- El pie pasa de 1.470px a 833 en movil, y a 451 en escritorio.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

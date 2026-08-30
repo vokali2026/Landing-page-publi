@@ -1394,51 +1394,289 @@ h1, h2, h3, h4 {
 /* --- 11. FOOTER --- */
 .footer {
   background: #0F172A;
-  color: white;
-  padding: 8rem 0 4rem;
-  border-top-left-radius: 80px;
-  border-top-right-radius: 80px;
+  color: #fff;
+  padding: 5rem 0 2.5rem;
+  position: relative;
+}
+
+/* Un filo de luz en el borde superior en lugar de las esquinas redondeadas de
+   80px que había antes. Ese radio, en una pantalla de 375px, se comía el 21% del
+   ancho y el pie parecía un pegote pegado abajo. Una línea que se desvanece cierra
+   la página sin gritar. */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(99, 102, 241, 0.5) 35%,
+    rgba(168, 85, 247, 0.5) 65%,
+    transparent
+  );
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1.5fr;
-  gap: 6rem;
-  margin-bottom: 6rem;
+  grid-template-columns: 2.2fr 1fr 1fr 1.6fr;
+  gap: 3.5rem;
+  margin-bottom: 3.5rem;
 }
 
-.footer-logo { color: white !important; margin-bottom: 2rem; }
-.footer-desc { color: #94A3B8; margin-bottom: 2.5rem; }
-
-.footer-links h4 { color: white; margin-bottom: 2rem; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.1em; }
-.footer-links ul li { margin-bottom: 1.25rem; }
-.footer-links a { color: #94A3B8; text-decoration: none; transition: var(--transition); }
-.footer-links a:hover { color: var(--primary); padding-left: 8px; }
-
-.newsletter-box {
-  background: rgba(255,255,255,0.03);
-  padding: 2rem;
-  border-radius: 24px;
-  border: 1px solid rgba(255,255,255,0.05);
-}
-
-.newsletter-box input {
-  width: 100%;
-  padding: 1rem 1.5rem;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 12px;
-  color: white;
+/* ── Marca ─────────────────────────────────────────────── */
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-decoration: none;
   margin-bottom: 1rem;
 }
 
-.footer-bottom {
-  padding-top: 4rem;
-  border-top: 1px solid rgba(255,255,255,0.05);
+.footer-logo i {
+  color: var(--primary);
+  font-size: 1.6rem;
+}
+
+.footer-desc {
+  color: #94A3B8;
+  font-size: 0.925rem;
+  line-height: 1.65;
+  max-width: 34ch;
+  margin-bottom: 1.5rem;
+}
+
+.footer-contacto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #CBD5E1;
+  font-size: 0.925rem;
+  text-decoration: none;
+  padding: 0.5rem 0;
+  transition: color 0.2s;
+}
+
+.footer-contacto i {
+  color: var(--primary);
+  font-size: 1.15rem;
+}
+
+.footer-contacto:hover {
+  color: #fff;
+}
+
+/* ── Columnas de enlaces ───────────────────────────────── */
+.footer-links h4,
+.footer-cta h4 {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 1.1rem;
+}
+
+.footer-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 0.15rem;
+}
+
+.footer-links a {
+  display: inline-block;
+  color: #94A3B8;
+  font-size: 0.925rem;
+  text-decoration: none;
+  padding: 0.4rem 0;
+  transition: color 0.2s;
+}
+
+/* El hover de antes movía el texto 8px a la derecha y bailaba toda la columna.
+   Aquí solo cambia el color. */
+.footer-links a:hover {
+  color: #fff;
+}
+
+/* ── Novedades ─────────────────────────────────────────── */
+.footer-cta p {
+  color: #94A3B8;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.footer-form-fila {
   display: flex;
-  justify-content: space-between;
-  color: #64748B;
+  gap: 0.5rem;
+}
+
+.footer-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  color: #fff;
+  font-family: inherit;
   font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.footer-form input::placeholder {
+  color: #64748B;
+}
+
+.footer-form input:focus {
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.footer-form button {
+  flex-shrink: 0;
+  width: 46px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.footer-form button:hover {
+  background: #4F46E5;
+}
+
+.footer-form button:active {
+  transform: scale(0.95);
+}
+
+.footer-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.footer-form-estado {
+  font-size: 0.8rem;
+  margin: 0.6rem 0 0;
+  min-height: 1.1em;
+  color: #94A3B8;
+}
+
+.footer-form-estado.is-ok {
+  color: var(--success);
+}
+
+.footer-form-estado.is-error {
+  color: #F87171;
+}
+
+/* ── Línea de cierre ───────────────────────────────────── */
+.footer-bottom {
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+}
+
+.footer-copy {
+  color: #64748B;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.footer-legal a {
+  color: #64748B;
+  font-size: 0.85rem;
+  text-decoration: none;
+  padding: 0.4rem 0;
+  transition: color 0.2s;
+}
+
+.footer-legal a:hover {
+  color: #fff;
+}
+
+/* Para lectores de pantalla: la etiqueta existe pero no se dibuja */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Pie en pantallas pequeñas ─────────────────────────── */
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  .footer-cta {
+    grid-column: 1 / -1;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 3rem 0 2rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 1.5rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .footer-brand,
+  .footer-cta {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+
+  .footer-desc {
+    max-width: none;
+    margin-bottom: 1rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
 }
 
 /* --- 9.5 FOUNDERS CLUB / WAITLIST PORTAL --- */

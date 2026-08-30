@@ -805,64 +805,68 @@
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand">
-            <a href="#" class="logo footer-logo">
+            <a href="#home" class="footer-logo">
               <i class="ph-fill ph-circles-four"></i>
               Vokali
             </a>
             <p class="footer-desc">
-              Construyendo el sistema operativo para las empresas del futuro.
-              Inteligencia, eficiencia y diseño premium.
+              El ERP con inteligencia artificial para pequeñas y medianas
+              empresas. Atiende tu WhatsApp y tu teléfono, y lleva la gestión
+              del día a día.
             </p>
-            <div class="social-links" style="display: flex; gap: 1rem">
-              <a href="#" style="color: #64748b; font-size: 1.5rem"
-                ><i class="ph-fill ph-twitter-logo"></i
-              ></a>
-              <a href="#" style="color: #64748b; font-size: 1.5rem"
-                ><i class="ph-fill ph-linkedin-logo"></i
-              ></a>
-            </div>
+            <a href="mailto:hola@vokali.es" class="footer-contacto">
+              <i class="ph ph-envelope-simple"></i>
+              hola@vokali.es
+            </a>
           </div>
 
-          <div class="footer-links">
-            <h4>Producto</h4>
+          <nav class="footer-links" aria-labelledby="pie-producto">
+            <h4 id="pie-producto">Producto</h4>
             <ul>
               <li><a href="#ecosistema">Módulos</a></li>
-              <li><a href="#ai-demo">Recepción IA</a></li>
-              <li><a href="#">Seguridad</a></li>
-              <li><a href="#ecosistema">Ecosistema</a></li>
+              <li><a href="#ai-demo">Recepción con IA</a></li>
+              <li><a href="#probar">Probar la demo</a></li>
+              <li><a href="https://app.vokali.es/login">Entrar</a></li>
             </ul>
-          </div>
+          </nav>
 
-          <div class="footer-links">
-            <h4>Empresa</h4>
+          <nav class="footer-links" aria-labelledby="pie-empresa">
+            <h4 id="pie-empresa">Empresa</h4>
             <ul>
-              <li><a href="#quienes-somos">Nosotros</a></li>
-              <li><a href="#">Blog</a></li>
-              <li><a href="#">Carreras</a></li>
-              <li><a href="#">Soporte</a></li>
+              <li><a href="#quienes-somos">Quiénes somos</a></li>
+              <li><a href="#waitlist">Founders Club</a></li>
+              <li><a href="mailto:soporte@vokali.es">Soporte</a></li>
             </ul>
-          </div>
+          </nav>
 
-          <div class="newsletter-col">
-            <h4>Vokali Journal</h4>
-            <div class="newsletter-box">
-              <p
-                style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.5rem"
-              >
-                Suscríbete para recibir actualizaciones semanales sobre IA y
-                gestión.
-              </p>
-              <input type="email" placeholder="Email" />
-              <button class="btn btn-primary btn-sm" style="width: 100%">
-                Suscribirse
-              </button>
-            </div>
+          <div class="footer-cta">
+            <h4>Novedades</h4>
+            <p>Lo que vamos lanzando, sin ruido. Un correo al mes como mucho.</p>
+            <form class="footer-form" id="footer-form" novalidate>
+              <label class="visually-hidden" for="footer-email">
+                Tu correo electrónico
+              </label>
+              <div class="footer-form-fila">
+                <input
+                  type="email"
+                  id="footer-email"
+                  name="email"
+                  placeholder="tu@empresa.com"
+                  autocomplete="email"
+                  required
+                />
+                <button type="submit" aria-label="Suscribirse">
+                  <i class="ph-bold ph-arrow-right"></i>
+                </button>
+              </div>
+              <p class="footer-form-estado" id="footer-estado" role="status" aria-live="polite"></p>
+            </form>
           </div>
         </div>
 
         <div class="footer-bottom">
-          <p>&copy; 2026 Vokali Software. All rights reserved.</p>
-          <nav class="footer-legal">
+          <p class="footer-copy">© 2026 Vokali. Todos los derechos reservados.</p>
+          <nav class="footer-legal" aria-label="Información legal">
             <a href="https://app.vokali.es/legal/privacidad">Privacidad</a>
             <a href="https://app.vokali.es/legal/cookies">Cookies</a>
             <a href="https://app.vokali.es/legal/aviso-legal">Aviso legal</a>
