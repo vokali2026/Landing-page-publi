@@ -1944,3 +1944,100 @@ select:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   AIRE EN MÓVIL
+   Las secciones llevaban 10rem arriba y abajo, y el hero 10rem/8rem. En una
+   pantalla de 895px eso deja 160px en blanco antes de ver nada: casi un quinto
+   de la pantalla. Sumado por seis secciones, la página medía 16 pantallas de
+   largo y se leía como una sucesión de huecos, no como una web.
+   ========================================================================== */
+@media (max-width: 768px) {
+  section {
+    padding: 3.5rem 0;
+  }
+
+  .hero {
+    padding-top: 6rem;      /* la barra fija tapa los primeros 80px */
+    padding-bottom: 3rem;
+  }
+
+  .hero-content,
+  .ai-grid,
+  .identity-grid,
+  .portal-grid,
+  .footer-grid {
+    gap: 2.5rem;
+  }
+
+  .hero-title {
+    font-size: 2.35rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-title {
+    font-size: 1.9rem;
+  }
+
+  .founders-portal {
+    padding: 2.25rem 1.35rem;
+  }
+
+  .ai-section {
+    margin: 1rem 0.75rem;
+    padding: 3rem 0;
+  }
+
+  /* El bloque decorativo de la IA ocupaba 400px y en móvil se queda casi vacío:
+     los chips y el código de fondo ya están ocultos, así que sobra la mitad. */
+  .ai-visual-suite {
+    height: 280px;
+  }
+
+  .neural-core-container {
+    width: 150px;
+    height: 150px;
+  }
+
+  .activity-feed {
+    scale: 0.68;
+    right: -2.5rem;
+  }
+
+  .try-section {
+    padding: 3.5rem 0;
+  }
+
+  .try-header {
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  section {
+    padding: 2.75rem 0;
+  }
+
+  .hero {
+    padding-top: 5.5rem;
+    padding-bottom: 2rem;
+  }
+
+  .hero-title {
+    font-size: 2.1rem;
+  }
+
+  .section-title {
+    font-size: 1.7rem;
+  }
+
+  /* Con la pantalla tan estrecha, el feed de actividad se sale del marco y
+     estorba más de lo que aporta. */
+  .activity-feed {
+    display: none;
+  }
+
+  .ai-visual-suite {
+    height: 230px;
+  }
+}

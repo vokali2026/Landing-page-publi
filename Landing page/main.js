@@ -127,6 +127,21 @@ document.addEventListener('DOMContentLoaded', () => {
         pintarSector();
     }
 
+    // Se despierta el servidor en cuanto la sección del formulario asoma por la
+    // pantalla. Para cuando el visitante termine de leer y escriba, ya está en pie:
+    // el minuto de arranque se lo come la lectura, no la espera.
+    const seccionFormulario = document.getElementById('waitlist');
+    if (seccionFormulario && 'IntersectionObserver' in window) {
+        const despertador = new IntersectionObserver((entradas, obs) => {
+            if (entradas.some((e) => e.isIntersecting)) {
+                fetch((window.VOKALI_API || 'https://app.vokali.es') + '/health', { mode: 'no-cors' })
+                    .catch(() => {});
+                obs.disconnect();
+            }
+        }, { rootMargin: '600px' });
+        despertador.observe(seccionFormulario);
+    }
+
     const form = document.getElementById('waitlist-form');
     const estado = document.getElementById('wl-estado');
     const boton = document.getElementById('wl-boton');
@@ -152,6 +167,13 @@ document.addEventListener('DOMContentLoaded', () => {
             boton.innerHTML = 'Enviando…';
             decir('', '');
 
+            // El servidor duerme cuando lleva un rato sin visitas y tarda casi un
+            // minuto en despertar. Sin decir nada, el visitante piensa que se ha
+            // colgado y se va. Este aviso solo aparece si de verdad está tardando.
+            const avisoLento = setTimeout(() => {
+                decir('Seguimos en ello, el servidor está despertando…', '');
+            }, 2500);
+
             try {
                 const r = await fetch(API + '/api/public/waitlist', {
                     method: 'POST',
@@ -165,6 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     }),
                 });
 
+                clearTimeout(avisoLento);
                 if (r.status === 429) {
                     decir('Has enviado el formulario varias veces. Inténtalo dentro de un rato.', 'error');
                     return;
@@ -177,6 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 boton.innerHTML = '¡Plaza reservada!';
                 return;   // el botón se queda así: ya no hay nada más que enviar
             } catch (err) {
+                clearTimeout(avisoLento);
                 console.error('Alta en la lista de espera:', err);
                 decir('No hemos podido enviarlo. Escríbenos a hola@vokali.es y te apuntamos.', 'error');
             } finally {
