@@ -2041,3 +2041,41 @@ select:focus-visible {
     height: 230px;
   }
 }
+
+/* Estas dos llevan padding propio de 8rem, que gana a la regla general de
+   `section`. En móvil eran 128px de hueco cada una, arriba y abajo. */
+@media (max-width: 768px) {
+  .identity-section {
+    padding: 3.5rem 0 0;
+  }
+
+  .waitlist-section {
+    padding: 3.5rem 0;
+  }
+
+  /* Y los bloques internos que también van sueltos */
+  .identity-header,
+  .ai-info-header {
+    margin-bottom: 2rem;
+  }
+
+  .capabilities-grid,
+  .privileges-list,
+  .ai-stats {
+    gap: 1rem;
+  }
+
+  .bento-grid {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .identity-section {
+    padding: 2.75rem 0 0;
+  }
+
+  .waitlist-section {
+    padding: 2.75rem 0;
+  }
+}
