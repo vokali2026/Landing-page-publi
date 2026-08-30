@@ -1,0 +1,15 @@
+<!--
+  El logo de Vokali: cuatro círculos, el mismo que sale en la cabecera de la web.
+
+  Deliberadamente simple. Un favicon se ve casi siempre a 16 píxeles, y ahí todo
+  detalle sobra: el favicon anterior llevaba dieciséis filtros de desenfoque que a
+  ese tamaño se convertían en una mancha morada sin forma.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <g fill="#6366F1">
+    <circle cx="33" cy="33" r="15" />
+    <circle cx="67" cy="33" r="15" />
+    <circle cx="33" cy="67" r="15" />
+    <circle cx="67" cy="67" r="15" />
+  </g>
+</svg>
